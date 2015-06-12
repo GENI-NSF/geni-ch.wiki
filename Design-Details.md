@@ -43,7 +43,7 @@ Among the fundamental differences between the CHAPI and GPO CH API's is the prim
 
 This mulit-layered translation is illustrated in the following diagram.
 
-![Image of Yaktocat](images/CHAPI-Translation-Layers.jpg)
+![CHAPI Translation Layers](images/CHAPI-Translation-Layers.jpg)
 
 The tables below describe the set of fields (Federation standard plus CHAPI additional)
 supported by CHAPI interfaces. In some cases, the
@@ -53,7 +53,7 @@ Federation API) and are advertised in the respective get_verision methods.
 
 ## Service Registry Data Model 
 
-<table class="wiki">
+<table>
 <tr><td> <strong>Object</strong> </td><td> <strong>Field</strong> </td><td><strong> Source</strong> 
 </td></tr><tr><td> SERVICE </td><td> SERVICE_ID </td><td> service_registry.id 
 </td></tr><tr><td> SERVICE </td><td> SERVICE_URN </td><td> service_registry.service_urn 
@@ -66,7 +66,7 @@ Federation API) and are advertised in the respective get_verision methods.
 
 ### Slice Authority Data Model
 
-<table class="wiki">
+<table>
 <tr><td> <strong>Object</strong> </td><td> <strong>Field</strong> </td><td><strong> Source</strong> 
 </td></tr><tr><td> SLICE </td><td> SLICE_URN </td><td> sa_slice.slice_urn 
 </td></tr><tr><td> SLICE </td><td> SLICE_UID </td><td> sa_slice.slice_id 
@@ -93,32 +93,33 @@ Federation API) and are advertised in the respective get_verision methods.
 
 ### Member Authority Data Model
 
-|| '''Object''' || '''Field''' ||''' Source''' ||
-|| MEMBER || MEMBER_URN ||  ma_member_attribute.name == 'urn' ||
-|| MEMBER || MEMBER_UID ||  ma_member.member_id ||
-|| MEMBER || MEMBER_FIRSTNAME ||  ma_member_attribute.name=='first_name' ||
-|| MEMBER || MEMBER_LASTNAME ||  ma_member_attribute.name=='last_name' ||
-|| MEMBER || MEMBER_USERNAME ||  ma_member_attribute,name=='username' ||
-|| MEMBER || MEMBER_EMAIL ||  ma_member_attribute.name=='email_address' ||
-|| MEMBER || _GENI_MEMBER_DISPLAYNAME ||  ma_member_attribute.name=='displayName' ||
-|| MEMBER || _GENI_MEMBER_PHONE_NUMBER ||  ma_member_attribute.name=='telephone_number' ||
-|| MEMBER || _GENI_MEMBER_AFFILIATION ||  ma_member_attribute.name=='affiliation' ||
-|| MEMBER || _GENI_MEMBER_EPPN ||  ma_member_attribute.name=='eppn' ||
-|| MEMBER || _GENI_MEMBER_SSL_CERTIFICATE ||  ma_outside_cert.certificate ||
-|| MEMBER || _GENI_MEMBER_SSL_PRIVATE_KEY ||  ma_outside_cert.private_key ||
-|| MEMBER || _GENI_MEMBER_INSIDE_CERTIFICATE ||  ma_inside_key.certificate ||
-|| MEMBER || _GENI_MEMBER_INSIDE_PRIVATE_KEY ||  ma_inside_key.private_key ||
-|| MEMBER || _GENI_USER_CREDENTIAL ||  ''computed from user certificate''  ||
-|| MEMBER || _GENI_CREDENTIALS ||  ''computed from user certificate and attributes'' ||                
-||  ||  ||
-|| KEY || KEY_MEMBER ||  ma_ssh_key.member_id converted to member_urn ||
-|| KEY || KEY_ID ||  ma_ssh_key.id ||
-|| KEY || KEY_PUBLIC ||  ma_ssh_key.public_key ||
-|| KEY || KEY_PRIVATE ||  ma_ssh_key.private_key ||
-|| KEY || KEY_DESCRIPTION ||   ma_ssh_key.description ||
-|| KEY || _GENI_KEY_MEMBER_UID ||  ma_ssh_key.member_id ||
-|| KEY || _GENI_KEY_FILENAME ||  ma_ssh_key.filename ||
-
+<table>
+<tr><td> <strong>Object</strong> </td><td> <strong>Field</strong> </td><td><strong> Source</strong> 
+</td></tr><tr><td> MEMBER </td><td> MEMBER_URN </td><td>  ma_member_attribute.name == 'urn' 
+</td></tr><tr><td> MEMBER </td><td> MEMBER_UID </td><td>  ma_member.member_id 
+</td></tr><tr><td> MEMBER </td><td> MEMBER_FIRSTNAME </td><td>  ma_member_attribute.name=='first_name' 
+</td></tr><tr><td> MEMBER </td><td> MEMBER_LASTNAME </td><td>  ma_member_attribute.name=='last_name' 
+</td></tr><tr><td> MEMBER </td><td> MEMBER_USERNAME </td><td>  ma_member_attribute,name=='username' 
+</td></tr><tr><td> MEMBER </td><td> MEMBER_EMAIL </td><td>  ma_member_attribute.name=='email_address' 
+</td></tr><tr><td> MEMBER </td><td> _GENI_MEMBER_DISPLAYNAME </td><td>  ma_member_attribute.name=='displayName' 
+</td></tr><tr><td> MEMBER </td><td> _GENI_MEMBER_PHONE_NUMBER </td><td>  ma_member_attribute.name=='telephone_number' 
+</td></tr><tr><td> MEMBER </td><td> _GENI_MEMBER_AFFILIATION </td><td>  ma_member_attribute.name=='affiliation' 
+</td></tr><tr><td> MEMBER </td><td> _GENI_MEMBER_EPPN </td><td>  ma_member_attribute.name=='eppn' 
+</td></tr><tr><td> MEMBER </td><td> _GENI_MEMBER_SSL_CERTIFICATE </td><td>  ma_outside_cert.certificate 
+</td></tr><tr><td> MEMBER </td><td> _GENI_MEMBER_SSL_PRIVATE_KEY </td><td>  ma_outside_cert.private_key 
+</td></tr><tr><td> MEMBER </td><td> _GENI_MEMBER_INSIDE_CERTIFICATE </td><td>  ma_inside_key.certificate 
+</td></tr><tr><td> MEMBER </td><td> _GENI_MEMBER_INSIDE_PRIVATE_KEY </td><td>  ma_inside_key.private_key 
+</td></tr><tr><td> MEMBER </td><td> _GENI_USER_CREDENTIAL </td><td>  <i>computed from user certificate</i>  
+</td></tr><tr><td> MEMBER </td><td> _GENI_CREDENTIALS </td><td>  <i>computed from user certificate and attributes</i> 
+</td></tr><tr><td>  </td><td>  
+</td></tr><tr><td> KEY </td><td> KEY_MEMBER </td><td>  ma_ssh_key.member_id converted to member_urn 
+</td></tr><tr><td> KEY </td><td> KEY_ID </td><td>  ma_ssh_key.id 
+</td></tr><tr><td> KEY </td><td> KEY_PUBLIC </td><td>  ma_ssh_key.public_key 
+</td></tr><tr><td> KEY </td><td> KEY_PRIVATE </td><td>  ma_ssh_key.private_key 
+</td></tr><tr><td> KEY </td><td> KEY_DESCRIPTION </td><td>   ma_ssh_key.description 
+</td></tr><tr><td> KEY </td><td> _GENI_KEY_MEMBER_UID </td><td>  ma_ssh_key.member_id 
+</td></tr><tr><td> KEY </td><td> _GENI_KEY_FILENAME </td><td>  ma_ssh_key.filename 
+</td></tr></table>
 
 ## Services
 
@@ -126,13 +127,15 @@ CHAPI consists of a set of services, each represented by an XMLRPC endpoint and 
 
 The following table summarizes the services provided by CHAPI:
 
-|| '''Service''' || '''Description''' || '''Federation API'''  || '''XMLRPC Endpoint''' ||
-|| Service Registry || Implementation of Federation API Registry || YES || /SR ||
-|| Slice Authority || Implementaton of Federation API Slice Authority || YES || /SA ||
-|| Member Authority || Implementation of Federation API Member Authority || YES || /MA ||
-|| Logging || Service to support logging events to persistent store || NO || /LOG ||
-|| PGCH ||  Implementation of PGCH (ProtoGENI Clearinghouse) API || NO || /PGCH ||
-|| Credential Store || Supports GENI Portal Authorization || NO || /CS ||
+<table class="wiki">
+<tr><td> <strong>Service</strong> </td><td> <strong>Description</strong> </td><td> <strong>Federation API</strong>  </td><td> <strong>XMLRPC Endpoint</strong> 
+</td></tr><tr><td> Service Registry </td><td> Implementation of Federation API Registry </td><td> YES </td><td> /SR 
+</td></tr><tr><td> Slice Authority </td><td> Implementaton of Federation API Slice Authority </td><td> YES </td><td> /SA 
+</td></tr><tr><td> Member Authority </td><td> Implementation of Federation API Member Authority </td><td> YES </td><td> /MA 
+</td></tr><tr><td> Logging </td><td> Service to support logging events to persistent store </td><td> NO </td><td> /LOG 
+</td></tr><tr><td> PGCH </td><td>  Implementation of PGCH (ProtoGENI Clearinghouse) API </td><td> NO </td><td> /PGCH 
+</td></tr><tr><td> Credential Store </td><td> Supports GENI Portal Authorization </td><td> NO </td><td> /CS 
+</td></tr></table>
 
 The sections below describe each service API. For those API's that implement a Federation API service,
 only those additional (non-standard) API methods will be described.
@@ -179,7 +182,7 @@ The following is the set of API calls supported by the SA for managing pending p
 ```python
 # Create a pending join project request
 # Arguments:
-#    context_type - type of context (PROJECT=1)
+#    context_type - type of context (PROJECT==1)
 #    context_id - project_id
 #    request_type - JOIN_PROJECT = 0, UPDATE_ATTRIBUTES = 1
 #    request_text - message of join request
@@ -369,7 +372,7 @@ def add_member_attribute(member_urn, name, value, self_asserted, credentials, op
 def remove_member_attribute(member_urn, name, credentials, options):
 ```
 
-=== Logging ===
+### Logging
 
 The Logging service supports creating and querying for entries marking particular events
 in the life of a member's work on a slice or project suitable for display on a user interface.
@@ -429,7 +432,7 @@ def get_attributes_for_log_entry(self, event_id)
 ```
 
 
-=== PGCH ===
+## PGCH
 
 The PGCH service implements a subset the PGCH (ProtoGENI Clearinghouse) API, documented in http://www.protogeni.net/ProtoGeni/wiki/ClearingHouseAPI1. The following table describes the set of PGCH calls supported by the PGCH service at the /PGCH XMLRPC endpoint.
 
@@ -442,7 +445,7 @@ The PGCH service implements a subset the PGCH (ProtoGENI Clearinghouse) API, doc
 || !GetKeys || 'args' : credential || Return SSH public keys associated with given user associated with user credential ||
 || !ListComponents || 'args' : user credential || Return list of all aggregate (component) managers : Dictionary of 'gid' 'hrn' 'url' for each AM ||
 
-=== Credential Store ===
+### Credential Store
 
 The Credential Store (CS) service supports GENI Portal authorization, providing a set of
 attributes and privileges that a given user posesses ona context-free or context (project, slice)
@@ -467,7 +470,7 @@ def get_attributes(principal, context_type, context, credentials, options)
 def get_permissions(principal, credentials, options)
 ```
 
-== Guard-based Validation and Authorization ==
+## Guard-based Validation and Authorization
 
 CHAPI methods are invoked via XMLRPC/SSL. Calls that are protected and not authenticated are immediately rejected. From there, the request goes through a set of steps:
  * The invocation is checked for speaks-for credentials, and if so, the 'true' caller (the one being spoken for) replaces the evident caller (the tool doing the speaking)
@@ -480,7 +483,7 @@ This section describes the logic underlying the Guard.
 The guard performs two essential functions, which will be discussed in subsections: 1) Arguemnt
 checking and 2) Authorization.
 
-=== Guard Argument Checking ===
+### Guard Argument Checking
 
 Guards are provided with a set of per-method rules for checking invocation arguments.
 Different methods
@@ -492,7 +495,7 @@ The Guards also consult the tables of argument, option or field  types and make 
 well formatted (e.g. a DATETIME is YYYY-MM-DD HH:MM:SS). If not, the Guard raises
 exceptions accordingly.
 
-===  Guard Authorization ===
+##  Guard Authorization
 
 The Guards apply the ABAC logic prover to determine if a given invoking principal has the
 authorization to invoke a particular method with a particular set of arguments. For this
@@ -509,7 +512,7 @@ The following is an example of how the Guard Authorization works:
 Here is a statement from the SA Guard indicating the authorization behaviors around
 invoking the 'get_credentials' method:
 
-```
+```python
         'get_credentials' : \
             SubjectInvocationCheck([
                 "ME.MAY_GET_CREDENTIALS<-ME.IS_OPERATOR",
@@ -549,13 +552,13 @@ Given this set of assertions annd poliies, we then try to prove ''either'' of th
 Note that proving a such a disjunction requires two separate ABAC proofs.
 
 
-== CHAPI Tools ==
+## CHAPI Tools
 
 Two command-line tools are available for using, testing and debugging CHAPI.
 
-=== client.py ===
+### client.py
 
-client.py is a python program (in chapi/chapi/tools) that constructs and sewnds properly formed
+client.py is a python program (in chapi/tools) that constructs and sewnds properly formed
 Federation API requests to a service URL and receives and prints the result.
 
 client.py takes "--method <method_name>" and "--url <service_url>" arguments to specify the
@@ -571,21 +574,21 @@ which can be provided on the command line.
 
 For example, to renew a slice, the following command will renew slice FORD in project VEEP
 
-```
+```python
 python client.py --method update_slice --url https://localhost/SA \
        --options_file renew.json --urn urn:publicid:IDN+ch-mb.gpolab.bbn.com:VEEP+slice+FORD
 ```
 
 provided the following renew.json file
 
-```
+```python
 {
         "fields" : {"SLICE_EXPIRATION" : "2013-12-01 12:00:00"}
 }
 ```
 
 The following is the '--help' documentation from the program:
-```
+```python
 
 Usage: client.py [options]
 
@@ -621,7 +624,7 @@ Options:
                         List of comma-separated credential files
 ```
 
-=== pgch_client.py ===
+### pgch_client.py
 
 The PGCH ciient speaks the PGCH (ProtoGENI Clearinghouse) protocol to any server speaking
 the PGCH protocol. It is designed to test the PGCH XMLRPC endpoint on CHAPI.
@@ -633,14 +636,14 @@ the "--args_file=<args_file>" argument.
 
 Example: The following call will extract a slice credetial from a given PG-compatible SA
 
-```
+```python
 python pgch_client.py --url https://localhost:8501/PGCH --method GetCredential \
      --args_file /tmp/get_credential_args.json
 ```
 
 for the given argument file:
 
-```
+```python
 {
         "type" : "slice",
         "urn" : "urn:publicid:IDN+ch-dm.gpolab.bbn.com:PFOOT+slice+PBAR"
@@ -649,7 +652,7 @@ for the given argument file:
 
 The following is the '--help' documentation from the pgch_client.py program:
 
-```
+```python
 Usage: pgch_client.py [options]
 
 Options:
@@ -663,9 +666,9 @@ Options:
                         File containing JSON of args argument
 ```
 
-== CHAPI Code Utilities and Structure == 
+## CHAPI Code Utilities and Structure
 
-=== Directory structure ===
+### Directory structure
 
 CHAPI code is divided into directories per plugin:
  * plugins/chapiv1rpc - the base classes for delegate, handler, guard for the Federation API
@@ -679,7 +682,7 @@ Each of these plugin directories are installed into the AMSoil installation by p
 
 Additionally, there is a directory called 'tools' (parallel to plugins) that contains tools and utilities for building plugin capabilities as well as running/testing CHAPI capabilities.
 
-=== Code Utilities ===
+### Code Utilities
 
 '''chapi_log.py'''
 
@@ -695,7 +698,7 @@ Some data mappings, for example between URN and UID, are relatively static and c
 
 The utility guard_utils.py provides many of the routines to translate between CHAPI and GPO formats. Specifically, there is a thread local variable _context that contains an attribute named 'cache'. These variables are managed by routines called cache_get (get a particular named portion of the data cache) and cache_clear (clear the entire data cache) This cache is a dictionary that holds mappings of variables with constant relationships. The following is an example of the code and how it is used:
 
-```
+```python
 
 cache = cache_get('slice_uid_to_urn')
 if slice_uid in cache:
@@ -707,7 +710,7 @@ else:
 ```
 
 This cache mechanism also supports an interface called 'memoize' that automatically saves/restores values from wrapped calls in a cache tailored for that call. For example,
-```
+```python
 # *** This code maintains a cache of project names from slice URN and consults the cache before invoking the code below
 @memoize
 # Get the project name from a slice URN                                                                  
@@ -720,7 +723,7 @@ def lookup_project_name_for_slice(slice_urn):
 
 ```
 
-== CHAPI Parameters and Customization ==
+## CHAPI Parameters and Customization
 
 The CHAPI services are configured by a parameters file Parameters.py in chapi/chapi/chapiv1rpc/chapi.
 
