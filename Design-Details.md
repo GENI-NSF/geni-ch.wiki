@@ -266,8 +266,7 @@ The Member Authority(MA) implements the standard Federation Member Authority API
 supports the MEMBER and KEY service method sets. In addition,
 the CHAPI MA supports these additional API calls:
 
-{{{
-#!python
+```python
 # Create a new member in the Member Authority, based on a dictionary
 # of name/value pairs in the attributes arguments including:
 #   email_address (e.g. jsmith@geni.net) 
@@ -283,12 +282,11 @@ the CHAPI MA supports these additional API calls:
 # Return: 
 #    Dictionary of all name/value field pairs for newly created member
 def create_member(self, attributes, credentials, options)
-}}}
+```
 
 Methods for managing user certificates:
 
-{{{
-#!python
+```python
 # Create a certificate for given user
 # Arguments:
 #   member_urn - URN of member for whom to create certificate
@@ -297,70 +295,63 @@ Methods for managing user certificates:
 # Return:
 #    certificate of member signed by MA containing URN, UID, Email information
 def create_certificate(self, member_urn, credentials, options)
-}}}
+```
 
 Methods to manage user authorization of tools (NB: this API will be replaced by speaks-for capability):
 
-{{{
-#!python
+```python
 # List all client tools known to the MA
 # Arguments: None
 # Return: List of URN's of client tools known to MA
 def list_clients():
-}}}
+```
 
-{{{
-#!python
+```python
 # List all client tools member has authorized
 # Arguments:
 #   member_id
 # Return:
 #   list of URN's of authorized client tools
 def list_authorized_clients(member_id):
-}}}
+```
 
-{{{
-#!python
+```python
 # Authorize/Deauthorize client - making a tool able to speak for given user
 # Arguments:
 #   member_id - UID of member for whom to authorize/deauthorize client
 #   client_urn - URN of client tool to authorize/deauthorize
 #   authorize_sense - Whether to authorize (True) or deauthorize (False)
 def authorize_client(member_id, client_urn, authorize_sense):
-}}}
+```
 
 Methods to disable/enable members
-{{{
-#!python
+```python
 # Enable/Disable user, making then able/unable to access Federation resources
 # Arguments:
 #    member_urn - URN of member to enable/disable
 #    enable_sense - Whether to enable (True) or disable (False) given member
 def enable_user(member_urn, enable_sense, credentials, options):
-}}}
+```
 
 Methods to add/remove member privileges
-{{{
-#!python
+```python
 # Add a privilege to given user
 # Arguments:
 #  member_uid - UID of member for whom to add privilege
 #  privilege - name of privilege (e.g. 'operator')
 def add_member_privilege(member_uid, privilege, credentials, options):
-}}}
+```
 
-{{{
-#!python
+```python
 # Revoke privilege from given member
 # Arguments:
 #   member_uid - UID of member for whom to revoke privilege
 #   privilege - name of privilege to revoke
 def revoke_member_privilege(member_uid, privilege, credentials, options):
-}}}
+```
 
 Methods to add/remove member attributes:
-{{{
-#!python
+```python
 # Add attribute of given name/value to given user
 # Arguments:
 #  member_urn - urn of member to add attribute
@@ -368,16 +359,15 @@ Methods to add/remove member attributes:
 #  value - value of attribute
 #  self_asserted - whether the attribute is self-asserted (by member)
 def add_member_attribute(member_urn, name, value, self_asserted, credentials, options):
-}}}
+```
 
-{{{
-#!python
+```python
 # Remove attribute of given name from given user
 # Arguments: 
 #   member_urn - urn of member to remove
 #   name - name of attribute to remove
 def remove_member_attribute(member_urn, name, credentials, options):
-}}}
+```
 
 === Logging ===
 
@@ -386,8 +376,7 @@ in the life of a member's work on a slice or project suitable for display on a u
 
 The following methods constitute the Logging service API:
 
-{{{
-#!python
+```python
 # Enter new logging entry in database for given sets of attributes                                       
 # And logging user (author)      
 # Arguments:
@@ -395,10 +384,9 @@ The following methods constitute the Logging service API:
 #   attributes - dictionary of context_type, context_id pairs 
 #  user_id - UUID of member writing the event                                                                       
 def log_event(self, message, attributes, user_id)
-}}}
+```
 
-{{{
-#!python
+```python
 # Get all entries written by given author in most recent hours     
 # Arguments:
 #   user_id - UUID of member for whom to query for logged events
@@ -406,11 +394,10 @@ def log_event(self, message, attributes, user_id)
 # Return:
 #   List of log event dictionary of name/value pairs                                      
 def get_log_entries_by_author(self, user_id, num_hours)
-}}}
+```
 
 
-{{{
-#!python
+```python
 # Get all entries written for context type/id in most recent hours 
 # Arguments:
 #   context_type - Type of context associated by attribute (PROJECT=1, SLICE=2)
@@ -419,10 +406,9 @@ def get_log_entries_by_author(self, user_id, num_hours)
 # Return:
 #   List of log event dictionary of name/value pairs                                      
 def get_log_entries_for_context(self, context_type, context_id, num_hours)
-}}}
+```
 
-{{{
-#!python
+```python
 # Get all log entries corresponding to the UNION of a set                                                
 # of context/id pairs in most recent hours    
 # Arguments:
@@ -431,17 +417,16 @@ def get_log_entries_for_context(self, context_type, context_id, num_hours)
 # Return:
 #   List of log event dictionary of name/value pairs                                                                                               
 def get_log_entries_by_attributes(self, attribute_sets, num_hours)
-}}}
+```
 
-{{{
-#!python
+```python
 # Get set of attributes for given log entry
 # Arguments:
 #   event_id : ID key for logged event
 # Return:
 #    Dictionary of name/value pairs context_type/context_id                                                              
 def get_attributes_for_log_entry(self, event_id)
-}}}
+```
 
 
 === PGCH ===
@@ -463,8 +448,7 @@ The Credential Store (CS) service supports GENI Portal authorization, providing 
 attributes and privileges that a given user posesses ona context-free or context (project, slice)
 basis. The following are the API calls supported by the CS Service:
 
-{{{
-#!python
+```python
 # Get attributes of given principal (a member, by UID) in a given context (project/slice by UID)
 # Arguments:
 #    principal: member_uid for whom to gather attributes
@@ -472,17 +456,16 @@ basis. The following are the API calls supported by the CS Service:
 # Return:
 #    List of attributes (context, role) for projects, slices and general (non-contextual) attributes
 def get_attributes(principal, context_type, context, credentials, options)
-}}}
+```
 
-{{{
-#!python
+```python
 # Get permissions (action, context_type, context_id tuples) for a given principal (member by UID)
 # Arguments:
 #   principal: UID of member for who to gather permissions
 # Return:
 #   List of permission name, context_type (PROJECT=1, SLICE=2), context_id (slice_id, project_id) for which member has particular privileges
 def get_permissions(principal, credentials, options)
-}}}
+```
 
 == Guard-based Validation and Authorization ==
 
@@ -526,13 +509,13 @@ The following is an example of how the Guard Authorization works:
 Here is a statement from the SA Guard indicating the authorization behaviors around
 invoking the 'get_credentials' method:
 
-{{{
+```
         'get_credentials' : \
             SubjectInvocationCheck([
                 "ME.MAY_GET_CREDENTIALS<-ME.IS_OPERATOR",
                 "ME.MAY_GET_CREDENTIALS_$SUBJECT<-ME.BELONGS_TO_$SUBJECT",
                 ], assert_belongs_to_slice, slice_urn_extractor),
-}}}
+```
 
 What this means is:
  * We extract the context from the 'slice_urn' argument of the call
@@ -588,21 +571,21 @@ which can be provided on the command line.
 
 For example, to renew a slice, the following command will renew slice FORD in project VEEP
 
-{{{
+```
 python client.py --method update_slice --url https://localhost/SA \
        --options_file renew.json --urn urn:publicid:IDN+ch-mb.gpolab.bbn.com:VEEP+slice+FORD
-}}}
+```
 
 provided the following renew.json file
 
-{{{
+```
 {
         "fields" : {"SLICE_EXPIRATION" : "2013-12-01 12:00:00"}
 }
-}}}
+```
 
 The following is the '--help' documentation from the program:
-{{{
+```
 
 Usage: client.py [options]
 
@@ -636,7 +619,7 @@ Options:
                         File containing JSON of attributes argument
   --credentials=CREDENTIALS
                         List of comma-separated credential files
-}}}
+```
 
 === pgch_client.py ===
 
@@ -650,23 +633,23 @@ the "--args_file=<args_file>" argument.
 
 Example: The following call will extract a slice credetial from a given PG-compatible SA
 
-{{{
+```
 python pgch_client.py --url https://localhost:8501/PGCH --method GetCredential \
      --args_file /tmp/get_credential_args.json
-}}}
+```
 
 for the given argument file:
 
-{{{
+```
 {
         "type" : "slice",
         "urn" : "urn:publicid:IDN+ch-dm.gpolab.bbn.com:PFOOT+slice+PBAR"
 }
-}}}
+```
 
 The following is the '--help' documentation from the pgch_client.py program:
 
-{{{
+```
 Usage: pgch_client.py [options]
 
 Options:
@@ -678,7 +661,7 @@ Options:
   --args=ARGS           JSON of args argument
   --args_file=ARGS_FILE
                         File containing JSON of args argument
-}}}
+```
 
 == CHAPI Code Utilities and Structure == 
 
@@ -712,7 +695,7 @@ Some data mappings, for example between URN and UID, are relatively static and c
 
 The utility guard_utils.py provides many of the routines to translate between CHAPI and GPO formats. Specifically, there is a thread local variable _context that contains an attribute named 'cache'. These variables are managed by routines called cache_get (get a particular named portion of the data cache) and cache_clear (clear the entire data cache) This cache is a dictionary that holds mappings of variables with constant relationships. The following is an example of the code and how it is used:
 
-{{{
+```
 
 cache = cache_get('slice_uid_to_urn')
 if slice_uid in cache:
@@ -721,10 +704,10 @@ else:
    slice_urn = .... # Lookup urn from uid in DB
    cache[slice_uid]=slice_urn
 
-}}}
+```
 
 This cache mechanism also supports an interface called 'memoize' that automatically saves/restores values from wrapped calls in a cache tailored for that call. For example,
-{{{
+```
 # *** This code maintains a cache of project names from slice URN and consults the cache before invoking the code below
 @memoize
 # Get the project name from a slice URN                                                                  
@@ -735,7 +718,7 @@ def lookup_project_name_for_slice(slice_urn):
     project_name = authority_parts[1]
     return project_name
 
-}}}
+```
 
 == CHAPI Parameters and Customization ==
 
