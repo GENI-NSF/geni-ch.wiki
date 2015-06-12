@@ -1,8 +1,7 @@
-[[PageOutline]]
 A collection of useful or interesting queries for the clearinghouse database.
 
 # Current Portal Usage
-For a script to get all kinds of current portal usage stats, see attachment:portal_stats.sql
+There is a [script to get all kinds of current portal usage stats](../blob/develop/tools/portal_stats.sql) in the tools directory.
 
 Sample output:
 ```
@@ -134,7 +133,7 @@ Sample output:
 
 
 # Count members
-```
+```sql
 select count(*) from ma_member;
 ```
 Sample output:
@@ -146,12 +145,12 @@ Sample output:
 ```
 
 # Count active members
-```
+```sql
 select count(*) from ma_member where member_id not in (select member_id from ma_member_attribute where name = 'member_enabled' and value = 'n');
 ```
 
 # Active members without a GPO Lab email address (not tutorial)
-```
+```sql
 select count(*) from ma_member_attribute
   where member_id not in (select member_id from ma_member_attribute where name = 'email_address' and value like '%gpolab.bbn.com')
   and name='username'
@@ -159,7 +158,7 @@ select count(*) from ma_member_attribute
 ```
 
 # Count active members from GPO Lab IdP 
-```
+```sql
 select count(*) from ma_member_attribute where name = 'eppn' and value like '%gpolab%' and member_id not in (select member_id from ma_member_attribute where name = 'member_enabled' and value = 'n');
 ```
 Sample output:
@@ -170,7 +169,7 @@ Sample output:
 (1 row)
 ```
 # Count members _not'' from GPO Lab IdP
-```
+```sql
 select count(*) from ma_member_attribute where name = 'eppn' and value not like '%gpolab%' and member_id not in (select member_id from ma_member_attribute where name = 'member_enabled' and value = 'n');
 ```
 Sample output:
@@ -183,7 +182,7 @@ Sample output:
 
 # Count members by eppn domain
 Count members by their eppn domain. The eppn domain is unique per InCommon identity provider. This query effectively counts users by institution.
-```
+```sql
 select trim(leading '@' from substring(value from '@.*$')) as institution, count(*) from ma_member_attribute where name = 'eppn' group by institution order by count desc;
 ```
 Sample output:
@@ -200,7 +199,7 @@ Sample output:
 ```
 
 # List Countries / top level domains
-```
+```sql
 select distinct substring(lower(value) from '%.#"_+#"' for '#') as domain, count(*) from ma_member_attribute where name = 'email_address' group by substring(lower(value) from '%.#"_+#"' for '#') order by count(*) desc;
 ```
 
@@ -226,17 +225,17 @@ select distinct substring(lower(value) from '%.#"_+#"' for '#') as domain, count
 
 
 # Portal Users active since...
-```
+```sql
 select count(distinct member_id) from last_seen where ts > '2014-05-01';
 ```
 
 # Source of new Portal Users
-```
+```sql
 select trim(leading '@' from substring(value from '@.*$')) as institution, count(*) from ma_member_attribute where name = 'eppn' and member_id in (select uuid(a.attribute_value) from logging_entry_attribute a, logging_entry l where l.id = a.event_id and l.message like 'Activated GENI user%' and l.event_time > '2015-02-01') group by institution order by count desc;
 ```
 
 # Portal Usage Stats
-```
+```sql
 select count(*) from pa_project where expired != 't';
 select count(*) from pa_project where expired != 't' and creation > '2015-01-01';
 select count(*) from sa_slice where expired != 't';
@@ -246,40 +245,40 @@ select count(*) from logging_entry where message like 'Add resource request%' an
 
 # Portal Users excluding most tutorial accounts and disabled users
 *See better query above'''
-```
+```sql
 select count(distinct member_id) from ma_member_attribute where member_id not in (select distinct member_id from ma_member_attribute where name = 'last_name' and value like '%Tutorial%') and member_id not in (select member_id from ma_member_attribute where name = 'member_enabled' and value = 'n');
 ```
 
 # Member ID of someone given their email address
-```
+```sql
 select member_id from ma_member_attribute where name = 'email_address' and value like '%ahelsing%';
 ```
 
 # Username of someone given their email address
-```
+```sql
 select m2.value from ma_member_attribute m1, ma_member_attribute m2 where m1.name = 'email_address' and m1.value like '%ahelsing%' and m1.member_id = m2.member_id and m2.name = 'username';
 ```
 
 # All attributes of someone given their email address
-```
+```sql
 select m2.name, m2.value from ma_member_attribute m1, ma_member_attribute m2 where m1.name = 'email_address' and m1.value like '%ahelsing%' and m1.member_id = m2.member_id;
 ```
 
 # People who activated the portal for their account before a given date
-```
+```sql
 select count(*) from logging_entry where message like 'Activated GENI user%' and event_time < '2014-03-01';
 ```
 
 '_FIXME*: This may depend on pre and post chapi? Old query was:
 
-```
+```sql
 select count(*) from logging_entry where message like '%authorizing client%' and event_time < '2013-07-20';
 ```
 
 # Getting information about people in projects
 Here's a query to list all the projects a person or set of people are in. Just edit the line that says 'gec17u%' for the username you want. Or change 'username' to 'email_address' if that is what you have.
 
-```
+```sql
 select cs_attribute.name as role, pa_project.project_name,
 ma_member_attribute.value as username
 from pa_project, pa_project_member, ma_member_attribute, cs_attribute
@@ -291,7 +290,7 @@ and cs_attribute.id = pa_project_member.role;
 ```
 
 Here's a variation if what you want is a list of the people in a project with their roles:
-```
+```sql
 select cs_attribute.name as role, pa_project.project_name,
 ma_member_attribute.value as username
 from pa_project, pa_project_member, ma_member_attribute, cs_attribute
@@ -304,7 +303,7 @@ and cs_attribute.id = pa_project_member.role;
 
 # Email Portal Users
 
-```
+```sql
 select distinct value from ma_member_attribute
   where name = 'email_address'
   and value not like '%gpolab.bbn.com'
@@ -314,18 +313,18 @@ select distinct value from ma_member_attribute
       and value = 'n');
 ```
 Or to write this to a file do the following from a terminal:
-```
+```sql
 echo "COPY (select distinct value from ma_member_attribute where name='email_address' and value not like '%gpolab.bbn.com' and member_id not in (select member_id from ma_member_attribute where name = 'member_enabled' and value = 'n')) TO STDOUT;" | psql -U portal -h localhost portal > ~/all_portal_email.csv
 ```
 
 A more complex query that adds a name: first name if we have it, else display name, else the email address:
-```
+```sql
 select distinct ma.value as email, coalesce(mb.value, coalesce(mc.value, ma.value)) as name from ma_member_attribute ma left outer join ma_member_attribute mb on ma.member_id=mb.member_id and mb.name = 'first_name' left outer join ma_member_attribute mc on ma.member_id=mc.member_id and mc.name = 'displayName' where ma.name='email_address' and ma.value not like '%gpolab.bbn.com' and ma.member_id not in (select member_id from ma_member_attribute where name = 'member_enabled' and value = 'n');
 ```
 
 # Graph portal user count by date
  1. Issue the following query on the ch database:
-```
+```sql
 \copy (select event_time::timestamp::date date, count(*) from logging_entry where message like '%Activated%' group by date order by date) To '/tmp/users.csv' with CSV
 ```
  1. Your data is now in `/tmp/users.csv`
@@ -346,7 +345,7 @@ echo "COPY (select distinct ma.value as email, coalesce(mc.value, coalesce(mb.va
 
 # All institutions
 All domain names in eppns for non-GPO identity providers:
-```
+```sql
 select trim(leading '@' from substring(value from '@.*$')) as institution, count(*)
   into institutions
   from ma_member_attribute
@@ -357,7 +356,7 @@ select trim(leading '@' from substring(value from '@.*$')) as institution, count
 ```
 
 All domain names in email addresses for the GPO lab identity provider:
-```
+```sql
 select trim(leading '@' from substring(value from '@.*$')) as institution, count(*)
   into institutions2
   from ma_member_attribute
@@ -369,7 +368,7 @@ select trim(leading '@' from substring(value from '@.*$')) as institution, count
 ```
 
 Export to files (note no semicolon at the end):
-```
+```sql
 \copy (select * from institutions) to '/tmp/institutions.csv' with csv
 \copy (select * from institutions2) to '/tmp/institutions2.csv' with csv
 ```
@@ -377,47 +376,47 @@ Export to files (note no semicolon at the end):
 # Find potential doorknob rattlers
 
 ## People who requested to join more than 2 projects since a date
-```
+```sql
 select p.requestor as member_id, m.value as requestor, count(distinct p.context_id) as requests from pa_project_member_request p, ma_member_attribute m where m.member_id = p.requestor and m.name = 'username' and p.creation_timestamp > '2014-02-01' group by p.requestor, m.value having count(distinct p.context_id) > 2 order by count(distinct p.context_id) desc;
 ```
 
 Here's a follow-on query to that one, showing the subset with queries either open or approved:
-```
+```sql
 select p.requestor as member_id, m.value as requestor, count(distinct p.context_id) as requests from pa_project_member_request p, ma_member_attribute m where m.member_id = p.requestor and m.name = 'username' and p.creation_timestamp > '2014-02-01' and (p.status in (0,1) or p.resolution_timestamp is null) group by p.requestor, m.value having count(distinct p.context_id) > 2 order by count(distinct p.context_id) desc;
 ```
 
 ## People who made lots of requests
-```
+```sql
 select p.requestor as member_id, m.value as requestor, count(*) as requests from pa_project_member_request p, ma_member_attribute m where m.member_id = p.requestor and m.name = 'username' group by p.requestor, m.value having count(*) > 5 order by count(*) desc;
 ```
 
 To reject a bunch of requests, do something like this:
-```
+```sql
 update pa_project_member_request set status=3, resolution_timestamp=now(), resolver='9ff4d1e4-8587-4a71-8e30-3af3b2136582' where requestor = 'd9e1ae60-be58-45ff-810e-9f385c9651be' and resolution_timestamp is null;
 ```
 (Filling in your own member id as the resolver and the doorknob rattler's ID as the requestor.)
 
 
 To find old outstanding requests (edit the date to be, say, 60 days ago):
-```
+```sql
 select requestor, context_id, creation_timestamp, status, resolution_timestamp from pa_project_member_request where (resolution_timestamp is null or status = 0) and creation_timestamp < '2014-02-14' order by creation_timestamp asc;
 ```
 
 To cancel such old requests:
-```
+```sql
 update pa_project_member_request set status=2, resolution_timestamp=now(), resolver='9ff4d1e4-8587-4a71-8e30-3af3b2136582', resolution_description='Request too old' where (resolution_timestamp is null or status = 0) and creation_timestamp < '2014-02-14';
 ```
 
 # Inactive Projects
 Projects that have not had an active slice or logged any events since February 1:
 
-```
+```sql
 select project_name, project_id from pa_project where expired = 'f' and project_id not in (select project_id from sa_slice where expired='f' or expiration > '2014-02-01') and cast (project_id as char) not in (select a.attribute_value from logging_entry_attribute a, logging_entry l where a.event_id = l.id and l.event_time > '2014-02-01' and a.attribute_name = 'PROJECT' group by a.attribute_value order by attribute_value);
 ```
 
 # Expiring Outside Certificates
 List the users whose outside certificates will expire before a given date:
-```
+```sql
 select mma1.value as "Email address", mma2.value as "EPPN", mma3.value as "First name",
     mma4.value as "Last name", mma5.value as "Full name",
     ls.ts::timestamp::date
@@ -436,7 +435,7 @@ select mma1.value as "Email address", mma2.value as "EPPN", mma3.value as "First
   order by ls.ts desc;
 ```
 The same, but exported to CSV:
-```
+```sql
 create temporary view gec20 as
  select mma1.value as "Email address", mma2.value as "EPPN", mma3.value as "First name",
     mma4.value as "Last name", mma5.value as "Full name",
@@ -460,7 +459,7 @@ create temporary view gec20 as
 
 # Pretty Names of Members
 A bit of SQL to get a pretty name for all members:
-```
+```sql
 select case when m3.value is not null then m3.value else case when m2.value is not null and m3.value is not null then m2.value || ' ' || m3.value else m4.value end end \
   from ma_member_attribute m4 \
        left outer join ma_member_attribute m1 on (m4.member_id = m1.member_id and m1.name = 'first_name') \
@@ -471,7 +470,7 @@ select case when m3.value is not null then m3.value else case when m2.value is n
 
 # List Projects with Info
 Get all projects with their purpose, expiration, and lead (pretty name and email):
-```
+```sql
 select p.project_name, p.creation, p.expiration, p.project_purpose, \
        case when m3.value is not null then m3.value \
                  else case when m2.value is not null and m3.value is not null \
@@ -487,7 +486,7 @@ select p.project_name, p.creation, p.expiration, p.project_purpose, \
 ```
 
 Get the Admin and Member or Auditor count for projects:
-```
+```sql
 select p.project_name, count(distinct ppm1.member_id) as "# Admins", count(distinct ppm2.member_id) as "# Members or Auditors" \
   from pa_project p \
           left join pa_project_member ppm1 on (p.project_id = ppm1.project_id and ppm1.role = 2) \
