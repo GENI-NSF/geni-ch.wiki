@@ -43,7 +43,7 @@ Among the fundamental differences between the CHAPI and GPO CH API's is the prim
 
 This mulit-layered translation is illustrated in the following diagram.
 
-[[Image(CHAPI_Translation_Layers.jpg, 75%,nolink)]]
+![Image of Yaktocat](images/CHAPI-Translation-Layers.jpg)
 
 The tables below describe the set of fields (Federation standard plus CHAPI additional)
 supported by CHAPI interfaces. In some cases, the
