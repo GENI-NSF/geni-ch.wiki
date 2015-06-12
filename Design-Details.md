@@ -530,16 +530,16 @@ What this means is:
   * Someone who is a member of the slice
 
 When a caller invokes get_credentials with slice_urn urn:publicid:IDN+ch-mb.gpolab.bbn.com:PRESIDENT+slice+LINCOLN,
- * We generate assertions based on slice membership.  Specifically, for each slice X to which the caller belongs, the assertion '''ME.BELONGS_TO_X<-CALLER''' is generated  where "ME" is the SA and "CALLER" is the invoker.
+ * We generate assertions based on slice membership.  Specifically, for each slice X to which the caller belongs, the assertion **ME.BELONGS_TO_X<-CALLER** is generated  where "ME" is the SA and "CALLER" is the invoker.
  * We generate standard assertions about the caller based on their attributes
-  * We generate '''"ME.IS_$CALLER<-CALLER"''', i.e. for user urn urn:publicid:IDN+ch-mb.gpolab.bbn.com+user+jsmith, we flatten the user URN and generate '''ME.IS_urn_publicid_IDN_ch_mb_gpolab_bbn_com_user_jsmith<-CALLER'''
-  * If the caller is an operator, we generate '''ME.IS_OPERATOR<-CALLER'''
-  * If the caller is a project_lead, we generate '''ME.IS_PI<-CALLER'''
-  * If the caller is an authority, we generate '''ME.IS_AUTHORITY<-CALLER'''
+  * We generate **"ME.IS_$CALLER<-CALLER"**, i.e. for user urn urn:publicid:IDN+ch-mb.gpolab.bbn.com+user+jsmith, we flatten the user URN and generate **ME.IS_urn_publicid_IDN_ch_mb_gpolab_bbn_com_user_jsmith<-CALLER**
+  * If the caller is an operator, we generate **ME.IS_OPERATOR<-CALLER**
+  * If the caller is a project_lead, we generate **ME.IS_PI<-CALLER**
+  * If the caller is an authority, we generate **ME.IS_AUTHORITY<-CALLER**
 
  * We instantiate the templated policies, in this case, we generate these statements, replacing '$SUBJECT with the flattened slice URN: urn_publicid_IDN_ch_mb_gpolab_bbn_com_PRESIDENT_slice_LINCOLN
-  * '''ME.MAY_GET_CREDENTIALS<-ME.IS_OPERATOR''''
-  * '''ME.MAY_GET_CREDENTIALS_urn_publicid_IDN_ch_mb_gpolab_bbn_com_PRESIDENT_slice_LINCOLN<-ME.BELONGS_TO_urn_publicid_IDN_ch_mb_gpolab_bbn_com_PRESIDENT_slice_LINCOLN'''
+  * **ME.MAY_GET_CREDENTIALS<-ME.IS_OPERATOR**
+  * **ME.MAY_GET_CREDENTIALS_urn_publicid_IDN_ch_mb_gpolab_bbn_com_PRESIDENT_slice_LINCOLN<-ME.BELONGS_TO_urn_publicid_IDN_ch_mb_gpolab_bbn_com_PRESIDENT_slice_LINCOLN**
 
  * For methods involving operations on specific slices, we generate assertions describing the membership relationship (if any) between the caller and that slice, e.g. ME.IS_LEAD_$slice_urn<-CALLER.
 
@@ -547,9 +547,9 @@ When a caller invokes get_credentials with slice_urn urn:publicid:IDN+ch-mb.gpol
 
  * For methods involving operations on specific members, we generate assertions describing the relationship (if any) between the caller and that member e.g. ME.SHARES_SLICE_$member_urn<-CALLER.
 
-Given this set of assertions annd poliies, we then try to prove ''either'' of the statements
- * '''ME.MAY_GET_CREDENTIALS<-CALLER'''
- * '''ME.MAY_GET_CREDENTIALS_urn_publicid_IDN_ch_mb_gpolab_bbn_com_PRESIDENT_slice_LINCOLN<-CALLER'''
+Given this set of assertions annd poliies, we then try to prove *either* of the statements
+ * **ME.MAY_GET_CREDENTIALS<-CALLER**
+ * **ME.MAY_GET_CREDENTIALS_urn_publicid_IDN_ch_mb_gpolab_bbn_com_PRESIDENT_slice_LINCOLN<-CALLER**
 
 Note that proving a such a disjunction requires two separate ABAC proofs.
 
