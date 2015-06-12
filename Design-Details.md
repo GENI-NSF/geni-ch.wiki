@@ -66,29 +66,30 @@ Federation API) and are advertised in the respective get_verision methods.
 
 ### Slice Authority Data Model
 
-|| '''Object''' || '''Field''' ||''' Source''' ||
-|| SLICE || SLICE_URN || sa_slice.slice_urn ||
-|| SLICE || SLICE_UID || sa_slice.slice_id ||
-|| SLICE || SLICE_NAME || sa_slice.slice_name ||
-|| SLICE || SLICE_DESCRIPTION || sa_slice.slice_description ||
-|| SLICE || SLICE_EXPIRATION || sa_slice.expiration ||
-|| SLICE || SLICE_EXPIRED || sa_slice.expired ||
-|| SLICE || SLICE_CREATION || sa_slice.creation ||
-|| SLICE || SLICE_PROJECT_URN || ''computed from project_name'' ||
-|| SLICE || _GENI_SLICE_EMAIL || sa_slice.slice_email ||
-|| SLICE || _GENI_SLICE_OWNER || sa_slice.owner_id ||
-|| SLICE || _GENI_PROJECT_UID || sa_slce.project_id ||
-||  ||  ||
-|| PROJECT || PROJECT_URN ||  ''computed from project_name'' ||
-|| PROJECT || PROJECT_UID ||  pa_project.project_id ||
-|| PROJECT || PROJECT_NAME ||  pa_project.project_name ||
-|| PROJECT || PROJECT_DESCRIPTION ||  pa_project.project_purpose ||
-|| PROJECT || PROJECT_EXPIRATION ||  pa_project.expiration ||
-|| PROJECT || PROJECT_EXPIRED ||  pa_project.expired ||
-|| PROJECT || PROJECT_CREATION ||  pa_project.creation ||
-|| PROJECT || _GENI_PROJECT_EMAIL ||  pa_project.project_email ||
-|| PROJECT || _GENI_PROJECT_OWNER ||  pa_project.lead_id ||
-
+<table class="wiki">
+<tr><td> <strong>Object</strong> </td><td> <strong>Field</strong> </td><td><strong> Source</strong> 
+</td></tr><tr><td> SLICE </td><td> SLICE_URN </td><td> sa_slice.slice_urn 
+</td></tr><tr><td> SLICE </td><td> SLICE_UID </td><td> sa_slice.slice_id 
+</td></tr><tr><td> SLICE </td><td> SLICE_NAME </td><td> sa_slice.slice_name 
+</td></tr><tr><td> SLICE </td><td> SLICE_DESCRIPTION </td><td> sa_slice.slice_description 
+</td></tr><tr><td> SLICE </td><td> SLICE_EXPIRATION </td><td> sa_slice.expiration 
+</td></tr><tr><td> SLICE </td><td> SLICE_EXPIRED </td><td> sa_slice.expired 
+</td></tr><tr><td> SLICE </td><td> SLICE_CREATION </td><td> sa_slice.creation 
+</td></tr><tr><td> SLICE </td><td> SLICE_PROJECT_URN </td><td> <i>computed from project_name</i> 
+</td></tr><tr><td> SLICE </td><td> _GENI_SLICE_EMAIL </td><td> sa_slice.slice_email 
+</td></tr><tr><td> SLICE </td><td> _GENI_SLICE_OWNER </td><td> sa_slice.owner_id 
+</td></tr><tr><td> SLICE </td><td> _GENI_PROJECT_UID </td><td> sa_slce.project_id 
+</td></tr><tr><td>  </td><td>  
+</td></tr><tr><td> PROJECT </td><td> PROJECT_URN </td><td>  <i>computed from project_name</i> 
+</td></tr><tr><td> PROJECT </td><td> PROJECT_UID </td><td>  pa_project.project_id 
+</td></tr><tr><td> PROJECT </td><td> PROJECT_NAME </td><td>  pa_project.project_name 
+</td></tr><tr><td> PROJECT </td><td> PROJECT_DESCRIPTION </td><td>  pa_project.project_purpose 
+</td></tr><tr><td> PROJECT </td><td> PROJECT_EXPIRATION </td><td>  pa_project.expiration 
+</td></tr><tr><td> PROJECT </td><td> PROJECT_EXPIRED </td><td>  pa_project.expired 
+</td></tr><tr><td> PROJECT </td><td> PROJECT_CREATION </td><td>  pa_project.creation 
+</td></tr><tr><td> PROJECT </td><td> _GENI_PROJECT_EMAIL </td><td>  pa_project.project_email 
+</td></tr><tr><td> PROJECT </td><td> _GENI_PROJECT_OWNER </td><td>  pa_project.lead_id 
+</td></tr></table>
 
 ### Member Authority Data Model
 
