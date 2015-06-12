@@ -436,14 +436,16 @@ def get_attributes_for_log_entry(self, event_id)
 
 The PGCH service implements a subset the PGCH (ProtoGENI Clearinghouse) API, documented in http://www.protogeni.net/ProtoGeni/wiki/ClearingHouseAPI1. The following table describes the set of PGCH calls supported by the PGCH service at the /PGCH XMLRPC endpoint.
 
-|| '''Method''' || '''Arguments''' || '''Description''' ||
-|| !GetVersion || None || Get version and API details about PG Clearinghouse ||
-|| !GetCredential || 'args' : None (user credential) or type=slice, urn=slice_urn/uuid=slice_uid (slice credential) || Generate a user credential or slice credential ||
-|| Resolve ||  'args' : credential, hrn, urn, uuid, type (slice or user) || Lookup given slice based on credential, hrn or uuid, return dictionary of uuid, creator_uuid, creator_urn, slice_uid ||
-|| Register || 'args' : credential, hrn, urn, type=slice, 'cred' : slice credential || Register slice with slice authority ||
-|| !RenewSlice || 'args' : credential, expiration || Renew slice to given expiration, return new slice credential || 
-|| !GetKeys || 'args' : credential || Return SSH public keys associated with given user associated with user credential ||
-|| !ListComponents || 'args' : user credential || Return list of all aggregate (component) managers : Dictionary of 'gid' 'hrn' 'url' for each AM ||
+<table class="wiki">
+<tr><td> <strong>Method</strong> </td><td> <strong>Arguments</strong> </td><td> <strong>Description</strong> 
+</td></tr><tr><td> GetVersion </td><td> None </td><td> Get version and API details about PG Clearinghouse 
+</td></tr><tr><td> GetCredential </td><td> 'args' : None (user credential) or type=slice, urn=slice_urn/uuid=slice_uid (slice credential) </td><td> Generate a user credential or slice credential 
+</td></tr><tr><td> Resolve </td><td>  'args' : credential, hrn, urn, uuid, type (slice or user) </td><td> Lookup given slice based on credential, hrn or uuid, return dictionary of uuid, creator_uuid, creator_urn, slice_uid 
+</td></tr><tr><td> Register </td><td> 'args' : credential, hrn, urn, type=slice, 'cred' : slice credential </td><td> Register slice with slice authority 
+</td></tr><tr><td> RenewSlice </td><td> 'args' : credential, expiration </td><td> Renew slice to given expiration, return new slice credential 
+</td></tr><tr><td> GetKeys </td><td> 'args' : credential </td><td> Return SSH public keys associated with given user associated with user credential 
+</td></tr><tr><td> ListComponents </td><td> 'args' : user credential </td><td> Return list of all aggregate (component) managers : Dictionary of 'gid' 'hrn' 'url' for each AM 
+</td></tr></table>
 
 ### Credential Store
 
@@ -500,7 +502,7 @@ exceptions accordingly.
 The Guards apply the ABAC logic prover to determine if a given invoking principal has the
 authorization to invoke a particular method with a particular set of arguments. For this
 computaton, we need several pieces:
- * The method must specify a set of ''policies'' that indicate what assertions must be true about the caller for the caller to be allowed to make the call
+ * The method must specify a set of *policies* that indicate what assertions must be true about the caller for the caller to be allowed to make the call
  * The method must specify a set of assertion constructors which will generate relevant assertions about the caller
 
 With the set of policies and the set of assertions, the query asking "is this user allowed
@@ -684,7 +686,7 @@ Additionally, there is a directory called 'tools' (parallel to plugins) that con
 
 ### Code Utilities
 
-'''chapi_log.py'''
+**chapi_log.py**
 
 In the tools module, there is a package called chapi_log.py. This package provides methods to route logging messages from CHAPI to different destimations (message files, log files, std err, etc.). The CHAPI code calls the routines in this package (chapi_log, chapi_warn, chapi_info, chapi_debug, chap_log_invocation, chapi_log_result, chapi_log_exception) and then this package can be configured to set up standard handling of different message types for a given installation.
 
@@ -692,7 +694,7 @@ An additional method called chap_audit allows for logging specific audit-worthy 
 
 Currently the messaging goes to a log file in /tmp/chapi.log. In the future, we expect this logging to be parameterized by values in the Parameters.py file.
 
-'''data caching'''
+**data caching**
 
 Some data mappings, for example between URN and UID, are relatively static and can be efficiently cached in the CHAPI python process. 
 
@@ -733,19 +735,21 @@ these parameters are available from a config.get call.
 
 The following table summarizes the parameters that configure the CHAPI services in Parameters.py:
 
-|| '''Parameter Name''' || '''Parameter Description''' ||
-|| chapiv1rpc.ch_cert_root || Folder which includes trusted clearinghouse certificates for GENI API v3 (in .pem format). If relative path, the root is assumed to be git repo root. ||                           
-|| chapiv1rpc.ch_cert ||	Location of CH certificate ||
-|| chapiv1rpc.ch_key ||	Location of CH private key ||
-|| chapi.ma_cert || Location of MA certificate ||
-|| chapi.ma_key || Location of MA private key ||
-|| chapi.sa_cert || Location of SA certificate ||
-|| chapi.sa_key || Location of SA private key ||
-|| chapi.log_file || Location of chapi's log file ||
-|| chrm.authority || name of CH/SA/MA authority ||
-|| flask.debug.client_cert_file || Debug client cert file ||
-|| chrm.db_url || CHAPI database URL ||
-|| flask.fcgi || Use FCGI server instead of the development server. ||
-|| flask.fcgi_port || Port to bind the Flask RPC to (FCGI server). ||
-|| flask.app_port || Port to bind the Flask RPC to (standalone server). ||
-|| flask.debug || Write logging messages for the Flask RPC server. ||
+<table class="wiki">
+<tr><td> <strong>Parameter Name</strong> </td><td> <strong>Parameter Description</strong> 
+</td></tr><tr><td> chapiv1rpc.ch_cert_root </td><td> Folder which includes trusted clearinghouse certificates for GENI API v3 (in .pem format). If relative path, the root is assumed to be git repo root. 
+</td></tr><tr><td> chapiv1rpc.ch_cert </td><td>        Location of CH certificate 
+</td></tr><tr><td> chapiv1rpc.ch_key </td><td>        Location of CH private key 
+</td></tr><tr><td> chapi.ma_cert </td><td> Location of MA certificate 
+</td></tr><tr><td> chapi.ma_key </td><td> Location of MA private key 
+</td></tr><tr><td> chapi.sa_cert </td><td> Location of SA certificate 
+</td></tr><tr><td> chapi.sa_key </td><td> Location of SA private key 
+</td></tr><tr><td> chapi.log_file </td><td> Location of chapi's log file 
+</td></tr><tr><td> chrm.authority </td><td> name of CH/SA/MA authority 
+</td></tr><tr><td> flask.debug.client_cert_file </td><td> Debug client cert file 
+</td></tr><tr><td> chrm.db_url </td><td> CHAPI database URL 
+</td></tr><tr><td> flask.fcgi </td><td> Use FCGI server instead of the development server. 
+</td></tr><tr><td> flask.fcgi_port </td><td> Port to bind the Flask RPC to (FCGI server). 
+</td></tr><tr><td> flask.app_port </td><td> Port to bind the Flask RPC to (standalone server). 
+</td></tr><tr><td> flask.debug </td><td> Write logging messages for the Flask RPC server. 
+</td></tr></table>
