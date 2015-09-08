@@ -1,6 +1,6 @@
 # How to change a portal user's email address
 
-There are four tables in the database that have to be updated to change a user's email address. Depending on what information is already present about a user, there may be additional steps.
+There are three tables in the database that have to be updated to change a user's email address. Depending on what information is already present about a user, there may be additional steps.
 
 If a user has active slices, there's another level altogether. Those slices were reserved with a certificate that embeds their email address, so that old email address is recorded at the aggregates.
 
@@ -11,16 +11,6 @@ Update `ma_member_attribute` to set the new email address. Something like:
 update ma_member_attribute set value = 'aenewman@example.edu'
   where member_id = 'C061E955-70DC-4B37-9E57-ADEA251186C6'
     and name = 'email_address';
-```
-
-# identity_attribute
-The `identity_attribute` table is slated for removal but as of this writing is still active. The email address is stored in this table as well, so a similar command has to be run:
-
-```sql
-update identity_attribute
-  set value = 'aenewman@example.edu'
-  where name = 'mail'
-    and value = 'alfred@old-example.edu';
 ```
 
 # ma_inside_key
