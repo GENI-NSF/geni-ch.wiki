@@ -23,3 +23,4 @@ update ma_inside_key set expiration = now() at time zone 'UTC'
 
 # ma_outside_cert
 If the user has an outside certificate it has to be revoked and removed from the table.
+See [[Revoke user certificate|Revoke-user-certificate]] for instructions.
