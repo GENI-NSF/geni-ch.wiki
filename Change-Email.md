@@ -17,7 +17,7 @@ update ma_member_attribute set value = 'aenewman@example.edu'
 The idea with the inside certificate is to make the MA renew it, which will cause the new email address to be written into the new inside certificate. To do that, change the expiration date to the current day. Something like:
 
 ```sql
-update ma_inside_key set expiration = '2015-04-01 12:34:56'
+update ma_inside_key set expiration = now() at time zone 'UTC'
   where member_id = 'C061E955-70DC-4B37-9E57-ADEA251186C6';
 ```
 
