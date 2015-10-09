@@ -512,3 +512,8 @@ select p.project_name, p.creation, p.expiration, p.project_purpose,
                    m4.value 
     order by p.creation desc;
 ```
+# Portal Stitching requests
+Number of attempts to reserve resources with a multi-AM topology:
+```
+select count(*) from logging_entry where event_time > '2015-08-01' and event_time < '2015-09-01' and message like '%stitching R%';
+```
