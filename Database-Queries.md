@@ -168,7 +168,7 @@ Sample output:
    112
 (1 row)
 ```
-# Count members _not'' from GPO Lab IdP
+# Count members ''not'' from GPO Lab IdP
 ```sql
 select count(*) from ma_member_attribute where name = 'eppn' and value not like '%gpolab%' and member_id not in (select member_id from ma_member_attribute where name = 'member_enabled' and value = 'n');
 ```
@@ -341,6 +341,11 @@ sudo -u www-data /usr/local/bin/geni-ops-report -u portal -P /usr/sysadmin/etc/p
 A database query that is close, but leaves a few people off:
 ```
 echo "COPY (select distinct ma.value as email, coalesce(mc.value, coalesce(mb.value, ma.value)) as name from ma_member_privilege priv,  ma_member_attribute ma left outer join ma_member_attribute mb on ma.member_id=mb.member_id and mb.name = 'first_name' left outer join ma_member_attribute mc on ma.member_id=mc.member_id and mc.name = 'displayName' where ma.name='email_address' and ma.value not like '%gpolab.bbn.com' and priv.member_id=ma.member_id and priv.privilege_id=1 order by name) TO STDOUT with CSV HEADER;" | psql -U portal -h localhost portal > project_lead.csv
+```
+
+# Are there any leads from a given school (by email)
+```
+select m.* from ma_member_attribute m where m.member_id in (select member_id from ma_member_attribute where name = 'email_address' and value like '%umsl.edu') and m.member_id in (select member_id from ma_member_attribute where name = 'PROJECT_LEAD');
 ```
 
 # All institutions
