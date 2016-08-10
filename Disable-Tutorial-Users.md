@@ -8,7 +8,7 @@ do
   base=nfv15u
   username=`printf "%s%02d" ${base} ${i}`
   echo ${username}
-  geni-list-member-projects -k geni-tmitchel.pem -c geni-tmitchel.pem -u https://ch.geni.net -e -m ${username}
+  geni-list-member-projects -k ${GENI_KEY} -c ${GENI_CERTIFICATE} -u https://ch.geni.net -e -m ${username}
 done
 ```
 
@@ -22,7 +22,7 @@ do
   base=nfv15u
   username=`printf "%s%02d" ${base} ${i}`
   echo ${username}
-  geni-remove-project-member -k geni-tmitchel.pem -c geni-tmitchel.pem -u https://ch.geni.net -m ${username} -p ${project}
+  geni-remove-project-member -k ${GENI_KEY} -c ${GENI_CERTIFICATE} -u https://ch.geni.net -m ${username} -p ${project}
 done
 ```
 
@@ -34,6 +34,6 @@ do
   base=nfv15u
   username=`printf "%s%02d" ${base} ${i}`
   echo ${username}
-  geni-disable-user -k geni-tmitchel.pem -c geni-tmitchel.pem -u https://ch.geni.net -m ${username}
+  geni-disable-user -k ${GENI_KEY} -c ${GENI_CERTIFICATE} -u https://ch.geni.net -m ${username}
 done
 ```
