@@ -1,4 +1,6 @@
-# Data migration
+# Data Migration
+
+## Data Import
 
 In order to create a clearinghouse-only database export from a combined database
 (portal & clearinghouse) generate a list of tables with `-t` flags to use with `pg_dump`:
@@ -49,3 +51,13 @@ pg_dump --clean -U portal -h localhost portal -f ch-db-dump.sql \
 Then do the same for the portal database, running the find
 command in the `geni-portal` directory instead of the `geni-ch`
 directory. (See https://github.com/GENI-NSF/geni-portal/wiki/Data-Migration)
+
+
+## Data Import
+
+The data exported from the previous step should then be imported into a
+database at the destination clearinghouse as follows:
+
+````
+psql -U $DB_USER -h $DB_HOST -f ch-db-dump.sql $DB_NAME
+````
