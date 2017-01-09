@@ -1,6 +1,6 @@
 # Data Migration
 
-## Data Import
+## Data Export
 
 In order to create a clearinghouse-only database export from a combined database
 (portal & clearinghouse) generate a list of tables with `-t` flags to use with `pg_dump`:
