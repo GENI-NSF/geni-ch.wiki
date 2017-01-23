@@ -12,3 +12,27 @@
 # Web server configuration for SSL
 * Portal scores A at https://www.ssllabs.com/ssltest/
 * Clearinghouse scores A at https://www.ssllabs.com/ssltest/
+
+# GPO Lab WSGI environment
+In the GPO Lab, the clearinghouse has the following WSGI environment (partial):
+
+```
+01/23/2017 14:29:07:INFO    :chapi:CH_SERVER: 'mod_wsgi.version': (3, 3)
+01/23/2017 14:29:07:INFO    :chapi:CH_SERVER: 'wsgi.multiprocess': False
+01/23/2017 14:29:07:INFO    :chapi:CH_SERVER: 'wsgi.multithread': True
+01/23/2017 14:29:07:INFO    :chapi:CH_SERVER: 'mod_wsgi.process_group': 'ch_server'
+```
+
+# AWS mock environment
+Using the same settings in the httpd conf file on a mock server, the likely WSGI environment is:
+
+```
+'mod_wsgi.version': (3, 4)
+'wsgi.multiprocess': True
+'wsgi.multithread': False
+'mod_wsgi.process_group': ''
+```
+
+# Changing the AWS WSGI environment
+How do we change the WSGI environment? We want multithread, no multiprocess, and a process_group.
+
