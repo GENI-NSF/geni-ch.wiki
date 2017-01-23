@@ -36,3 +36,8 @@ Using the same settings in the httpd conf file on a mock server, the likely WSGI
 # Changing the AWS WSGI environment
 How do we change the WSGI environment? We want multithread, no multiprocess, and a process_group.
 
+If we add the `WSGIProcessGroup` directive, we get the same environment we used to have
+
+```
+WSGIProcessGroup ch_server
+```
