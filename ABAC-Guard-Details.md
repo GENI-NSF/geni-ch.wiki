@@ -52,21 +52,22 @@ It is assumed that there will be only one subject TYPE for a given invocation. A
 
 For a given subject, a set of bindings may or may not be able to be computed.
 
-|| '''Binding Name''' || '''Meaning''' ||
-|| $SLICE || Bound to the slice argument (if any) of the invocation ||
-|| $PROJECT || Bound to the project argument (if any) of the invocation ||
-|| $MEMBER || Bound to he member argument (if any) of the invocation ||
-|| $ROLE || Bound to the role of the caller in the given slice or project (if any) ||
-|| $SELF || Bound to the URN of the caller||
-|| $SHARES_SLICE || Bound to "SHARES_SLICE" if the caller and given member argument (if any) share membership in an unexpired slice ||
-|| $SHARES_PROJECT || Bound to "SHARES_PROJECT" if the caller and given member argument (if any) share membership in an unexpired0 project ||
-|| $PROJECT_LEAD || Bound to "PROJECT_LEAD" if the caller is the lead of some unexpired project ||
-|| $PROJECT_ADMIN || Bound to "PROJECT_ADMIN" if the caller is the admin of some unexpired project ||
-|| $SEARCHING_BY_EMAIL || Bound to "SEARCHING_BY_EMAIL" if the caller is searching for member information by email ||
-|| $SEARCHING_FOR_PROJECT_LEAD_BY_UID || Bound to "SEARCHING FOR_PROJECT_LEAD_BY_UID" if the caller is searching for member info of a project lead by member UID ||
-|| $PENDING_REQUEST_TO_MEMBER || Bound to "PENDING_REQUEST_TO_MEMBER" if the caller has a pending project join request for which the member subject (if any) is the lead. ||
-|| $REQUEST_ROLE || Bound to the role the caller has in the project of the given project join request_id (if any) ||
-|| $REQUESTOR || Bound to "REQUESTOR" if the caller is the requestor for the given project join request_id (if any) ||
+Binding Name | Meaning
+------------ | -------
+$SLICE   | Bound to the slice argument (if any) of the invocation
+$PROJECT | Bound to the project argument (if any) of the invocation
+$MEMBER  | Bound to he member argument (if any) of the invocation
+$ROLE    | Bound to the role of the caller in the given slice or project (if any)
+$SELF    | Bound to the URN of the caller
+$SHARES_SLICE | Bound to "SHARES_SLICE" if the caller and given member argument (if any) share membership in an unexpired slice
+$SHARES_PROJECT | Bound to "SHARES_PROJECT" if the caller and given member argument (if any) share membership in an unexpired0 project
+$PROJECT_LEAD | Bound to "PROJECT_LEAD" if the caller is the lead of some unexpired project
+$PROJECT_ADMIN | Bound to "PROJECT_ADMIN" if the caller is the admin of some unexpired project
+$SEARCHING_BY_EMAIL | Bound to "SEARCHING_BY_EMAIL" if the caller is searching for member information by email
+$SEARCHING_FOR_PROJECT_LEAD_BY_UID | Bound to "SEARCHING FOR_PROJECT_LEAD_BY_UID" if the caller is searching for member info of a project lead by member UID
+$PENDING_REQUEST_TO_MEMBER | Bound to "PENDING_REQUEST_TO_MEMBER" if the caller has a pending project join request for which the member subject (if any) is the lead.
+$REQUEST_ROLE | Bound to the role the caller has in the project of the given project join request_id (if any)
+$REQUESTOR    | Bound to "REQUESTOR" if the caller is the requestor for the given project join request_id (if any)
 
 
 ## ABAC Assertions
@@ -91,11 +92,12 @@ Note that the URN is 'flattened' to change all punctuation (+, :, -) to an under
 
 The following assertions are attempted to be made for each caller depending on their privileges:
 
-|| '''Assertion''' || '''Meaning''' || 
-|| ME.IS_OPERATOR<-CALLER ||  The given caller has operator privileges ||
-|| ME.IS_PI<-CALLER || The given caller has project lead (PI) privileges ||
-|| ME.IS_AUTHORITY<-CALLER || The given caller has authority privileges ||
-|| ME.IS_$SELF<-CALLER || The given operator has the given URN associated with the $SELF binding.
+Assertion | Meaning
+----------|--------
+ME.IS_OPERATOR<-CALLER  |  The given caller has operator privileges
+ME.IS_PI<-CALLER        | The given caller has project lead (PI) privileges
+ME.IS_AUTHORITY<-CALLER | The given caller has authority privileges
+ME.IS_$SELF<-CALLER     | The given operator has the given URN associated with the $SELF binding.
 
 In addition, as a convenience, some assertions are generated to bundle other sets of assertions. Specifically, at initialization time, we generate , for each possible role (LEAD, ADMIN, MEMBER, AUDITOR),
 
