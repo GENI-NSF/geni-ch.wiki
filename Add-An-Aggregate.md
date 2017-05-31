@@ -1,16 +1,17 @@
-This wiki page describes the steps to add aggregates to or remove aggregates from the service registry.
+This wiki page describes the steps to add aggregates to the service registry.
 The GENI Portal gets the list of aggregates from the service registry, so it will automatically update
 most of its data. There are a couple of things that should be updated on the portal though, see below.
 
 # Table of Contents
 
-1. [Add an aggregate](#add-an-aggregate)
-2. [Remove an aggregate](#remove-an-aggregate)
+1. [Gather aggregate information](#gather-aggregate-information)
+2. [Add to aggregate data](#add-to-aggregate-data)
+3. [Add to Makefile](#add-to-makefile)
+4. [Add to RPM spec](#add-to-rpm-spec)
+5. [Add to database](#add-to-database)
 3. [Update portal data](#update-portal-data)
 
-# Add an aggregate
-
-## Gather the required information
+# Gather aggregate information
 
 The following information is required to add an aggregate to the service registry:
 
@@ -25,7 +26,7 @@ The following information is required to add an aggregate to the service registr
 | UI Categories | A space separated list of categories. See [UI Categories](#ui-categories) below. |
 | Speaks For | 'Y' if the aggregate supports speaks-for authorization. 'N' if it does not. |
 
-### UI Types
+## UI Types
 
 The UI type is used to group aggregates with similar capabilities. The list of possible UI types is:
 
@@ -36,7 +37,7 @@ The UI type is used to group aggregates with similar capabilities. The list of p
 | ui_foam_am | FOAM |
 | ui_other_am | Other (including OpenGENI) |
 
-### UI Categories
+## UI Categories
 
 The following restrictions apply when assigning UI categories:
 
@@ -56,7 +57,7 @@ The following restrictions apply when assigning UI categories:
 | ui_stitchable_cat | This aggregate stitchable (listed in SCS, connected to a switch configured with stitching VLANs etc.) |
 | ui_federated_cat | Is this agggregate a member of a different (non-GENI) federation, and is federated by mutual agreement between GENI and the aggregate's federation? |
 
-## Update Aggregate data in git
+# Add to aggregate data
 
 Aggregate data is stored in [geni-ch/data/sr/aggdata.csv](https://github.com/GENI-NSF/geni-ch/blob/master/data/sr/aggdata.csv).
 
@@ -72,7 +73,7 @@ Notes:
   * "ui_prod_cat ui_network_cat"
   * "ui_dev_cat ui_compute_cat ui_stitchable_cat ui_federated_cat"
 
-## Update the Makefile
+# Add to Makefile
 
 Update [geni-ch/data/Makefile.am](https://github.com/GENI-NSF/geni-ch/blob/master/data/Makefile.am)
 by adding a new `*.sql` entry to the list of sql files assigned to `AM_SQL`. Try to keep the list
@@ -84,18 +85,11 @@ and the suffix ".sql". The general format is "sr/sql/add-_shortname_.sql".
 For example, if the short name of an aggregate is "iowa-ig", the file should be
 named "sr/sql/add-iowa-ig.sql".
 
-## Update the RPM spec file
+# Add to RPM spec
 
 Add an entry for the new SQL file in the RPM spec file [geni-chapi.spec](https://github.com/GENI-NSF/geni-ch/blob/master/geni-chapi.spec). Locate other similar entries and add the new one in alphabetical order.
 
-## Update the portal data
-
-See below for steps to [update the portal data](#update-portal-data)
-_after_ the new RPM has been installed and the new aggregate has been added.
-
-# Remove an aggregate
-
-Not documented yet.
+# Add to database
 
 # Update portal data
 
