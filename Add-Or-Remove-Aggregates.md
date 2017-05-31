@@ -56,6 +56,34 @@ The following restrictions apply when assigning UI categories:
 | ui_stitchable_cat | This aggregate stitchable (listed in SCS, connected to a switch configured with stitching VLANs etc.) |
 | ui_federated_cat | Is this agggregate a member of a different (non-GENI) federation, and is federated by mutual agreement between GENI and the aggregate's federation? |
 
+## Update Aggregate data in git
+
+Aggregate data is stored in [geni-ch/data/sr/aggdata.csv](https://github.com/GENI-NSF/geni-ch/blob/master/data/sr/aggdata.csv).
+
+Add entry for aggregate, as follows:
+
+    shortname,url,amcert,longname,description,urn,cacert,type,category,speaksfor
+
+Notes:
+
+* "amcert" is no longer used, leave this blank
+* "cacert" is no longer used, leave this blank
+* "category" is a space separated list of all categories that apply. Valid examples:
+  * "ui_prod_cat ui_network_cat"
+  * "ui_dev_cat ui_compute_cat ui_stitchable_cat ui_federated_cat"
+
+## Update the Makefile
+
+Update [geni-ch/data/Makefile.am](https://github.com/GENI-NSF/geni-ch/blob/master/data/Makefile.am)
+by adding a new `*.sql` entry to the list of sql files assigned to `AM_SQL`. Try to keep the list
+in alphabetical order.
+
+The name of the SQL file must match the "shortname" of the aggregate, with the prefix "sr/sql/add-"
+and the suffix ".sql". The general format is "sr/sql/add-_shortname_.sql".
+
+For example, if the short name of an aggregate is "iowa-ig", the file should be
+named "sr/sql/add-iowa-ig.sql".
+
 # Remove an aggregate
 
 Not documented yet.
