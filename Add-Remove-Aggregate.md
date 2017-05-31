@@ -38,33 +38,23 @@ The UI type is used to group aggregates with similar capabilities. The list of p
 
 ### UI Categories
 
-    Note: Every aggregate must have one and only one of 
-        ui_prod_cat, ui_dev_cat, ui_experimental_cat. Likewise, every aggregate
-        gets one and only one of ui_compute_cat and ui_network_cat. 
-        ui_stitchable_cat and ui_federated_cat are optional attributes.
+The following restrictions apply when assigning UI categories:
 
-    ui_compute_cat: Is this aggregate a compute aggregate (provides PCs / VMs)
-    ui_network_cat : Is this aggregate a network aggregate 
-        (provides paths / flows)
-    ui_prod_cat: Is this aggreate deemed to be 'production' 
-       i.e. the aggregate is stable and running according to documented
-       procedures in the aggregate-providers agreement.
-    ui_dev_cat : Is this aggregate deemed to be 'development' 
-       i.e. the aggregate is under development and isn't considered
-       to be stable (could come down at any time, may have bugs or 
-       new untested features)
-    ui_experimental_cat: Is this aggregate deemed to be 'experimental'
-        i.e. the aggregate provides new experimental capabilities to
-        ressearchers, and is, like 'development', provided without
-        stability assurances. 
-    ui_stitchable_cat: Is this aggregate stitchable (listed in SCS, connected
-        to a switch configured with stitching VLANs etc.)
-    ui_federated_cat : Is this agggregate a member of a different (non-GENI)
-        federation, and is federated by mutual agreement between GENI and
-        the aggregate's federation?
-   Speaks-for: Y if the aggregate handles speaks-for credentials, N if not. 
-        Currently, this is Y for InstaGENI and OpenGENI aggregates, N for ExoGENI 
-        and FOAM aggregates.
+1. Every aggregate _must_ have one and only one of ui_prod_cat, ui_dev_cat, ui_experimental_cat.
+2. Likewise, every aggregate gets one and only one of ui_compute_cat and ui_network_cat. 
+3. ui_stitchable_cat and ui_federated_cat are optional attributes.
+
+| Category | Description |
+| -------- | ----------- |
+| ui_prod_cat | This aggregate is deemed to be "production". The aggregate is stable and has been tested or otherwise vetted by the GPO. |
+| ui_dev_cat | This aggregate is deemed to be "development". The aggregate is used for development and is not considered stable. It could come down at any time, may have bugs, and may have untested features.
+| ui_experimental_cat | This aggregate is "experimental". It may provide experimental capabilities to researchers, and is, like "development", provided without stability assurances. |
+| | |
+| ui_compute_cat | This aggregate is a compute aggregate (provides bare metal or VMs) |
+| ui_network_cat | This aggregate is a network aggregate (provides paths / flows) |
+| | |
+| ui_stitchable_cat | This aggregate stitchable (listed in SCS, connected to a switch configured with stitching VLANs etc.) |
+| ui_federated_cat | Is this agggregate a member of a different (non-GENI) federation, and is federated by mutual agreement between GENI and the aggregate's federation? |
 
 # Remove an aggregate
 
