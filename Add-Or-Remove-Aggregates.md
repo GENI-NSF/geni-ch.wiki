@@ -84,6 +84,15 @@ and the suffix ".sql". The general format is "sr/sql/add-_shortname_.sql".
 For example, if the short name of an aggregate is "iowa-ig", the file should be
 named "sr/sql/add-iowa-ig.sql".
 
+## Update the RPM spec file
+
+Add an entry for the new SQL file in the RPM spec file [geni-chapi.spec](https://github.com/GENI-NSF/geni-ch/blob/master/geni-chapi.spec). Locate other similar entries and add the new one in alphabetical order.
+
+## Update the portal data
+
+See below for steps to [update the portal data](#update-portal-data)
+_after_ the new RPM has been installed and the new aggregate has been added.
+
 # Remove an aggregate
 
 Not documented yet.
