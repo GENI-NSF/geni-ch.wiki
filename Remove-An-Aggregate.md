@@ -23,6 +23,29 @@ geni-chapi.spec
 
 ## Remove from service_registry_attributes
 
+Replace `INSERT-URN-HERE` with the actual URN.
+
+```sql
+delete from service_registry_attribute 
+  where service_id = (select id from service_registry 
+          where service_urn = 'INSERT-URN-HERE');
+```
+
 ## Remove from service_registry
 
+Replace `INSERT-URN-HERE` with the actual URN.
+
+```sql
+delete from service_registry
+  where service_urn = 'INSERT-URN-HERE';
+```
+
 ## (optional) Remove CA cert from service registry
+
+This one uses the short name instead of the URN.
+
+```sql
+delete from service_registry
+  where service_type = 7
+    and short_name = 'INSERT-SHORT-NAME-HERE';
+```
