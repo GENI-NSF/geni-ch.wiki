@@ -42,7 +42,7 @@ The UI type is used to group aggregates with similar capabilities. The list of p
 The following restrictions apply when assigning UI categories:
 
 1. Every aggregate _must_ have one and only one of ui_prod_cat, ui_dev_cat, ui_experimental_cat.
-2. Likewise, every aggregate gets one and only one of ui_compute_cat and ui_network_cat. 
+2. Likewise, every aggregate gets one and only one of ui_compute_cat and ui_network_cat.
 3. ui_stitchable_cat and ui_federated_cat are optional attributes.
 
 | Category | Description |
@@ -87,9 +87,24 @@ named "sr/sql/add-iowa-ig.sql".
 
 # Add to RPM spec
 
-Add an entry for the new SQL file in the RPM spec file [geni-chapi.spec](https://github.com/GENI-NSF/geni-ch/blob/master/geni-chapi.spec). Locate other similar entries and add the new one in alphabetical order.
+Add an entry for the new SQL file ("sr/sql/add-iowa-ig.sql") in the RPM spec file [geni-chapi.spec](https://github.com/GENI-NSF/geni-ch/blob/master/geni-chapi.spec).
+Locate other similar entries and add the new one in alphabetical order. As
+above, try to keep the list in alphabetical order.
 
 # Add to database
+
+After the above changes are installed
+(see [packaging instructions](https://github.com/GENI-NSF/geni-ch/blob/master/README-packaging.md))
+there will be a SQL file in `/usr/share/geni-chapi/sr/sql` that will
+insert the new aggregate into a running clearinghouse database. Following
+the example above to add "iowa-ig", here is how that aggregate would
+be added to the database:
+
+```SQL
+psql -U portal -h localhost -f add-iowa-ig.sql portal
+```
+
+The same command appears in a header inside the generated SQL file as well.
 
 # Update portal data
 
