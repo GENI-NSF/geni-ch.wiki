@@ -17,8 +17,8 @@ Tool certificates are signed by the member authority (MA) because they are actor
 ## Signing the tool CSR
 
 * Use `geni-sign-tool-csr` to sign tool CSRs and thus generate tool certificates.
-* Run the command via user `www-data` because the CA directory where certificates are stored is owned by `www-data`
-  * N.B. Take care that `www-data` may not have permission to write the certificate to your directory. It is advisable to write the certificate to `/tmp`. If `geni-sign-tool-csr` cannot write to the requested file it will write it to stdout so that it is not lost. If for some reason it does get lost you can find it manually in `/usr/share/geni-ch/CA/newcerts` where all generated certificates are stored.
+* Run the command via user `apache` because the CA directory where certificates are stored is owned by `apache`
+  * N.B. Take care that `apache` may not have permission to write the certificate to your directory. It is advisable to write the certificate to `/tmp`. If `geni-sign-tool-csr` cannot write to the requested file it will write it to stdout so that it is not lost. If for some reason it does get lost you can find it manually in `/usr/share/geni-ch/CA/newcerts` where all generated certificates are stored.
 * Use the MA key (`/usr/share/geni-ch/ma/ma-key.pem`) and MA certificate (`/usr/share/geni-ch/ma/ma-cert.pem`) to sign the tool certificate.
 * Use the authority found in the URN of the MA certificate (probably `ch.geni.net` unless you're testing on a development host)
 
@@ -32,7 +32,7 @@ export TOOL_CSR=collector-example.csr
 export TOOL_EXPIRATION=1825  # 5 years
 
 # Generate the certificate
-sudo -u www-data geni-sign-tool-csr -k /usr/share/geni-ch/ma/ma-key.pem -c /usr/share/geni-ch/ma/ma-cert.pem \
+sudo -u apache geni-sign-tool-csr -k /usr/share/geni-ch/ma/ma-key.pem -c /usr/share/geni-ch/ma/ma-cert.pem \
     -a ch.geni.net -d "${TOOL_EXPIRATION}" -e "${TOOL_EMAIL}" -i "${TOOL_NAME}" --csr "${TOOL_CSR}" > /tmp/"${TOOL_NAME}".pem
 ```
 
