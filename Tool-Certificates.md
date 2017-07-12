@@ -1,17 +1,21 @@
 # Requesting a tool certificate
+
 When a tool developer wants a certificate for their tool, point them at http://groups.geni.net/geni/wiki/GENIDeveloper/ToolCertificates for the procedure for submitting a request.
 
 # Creating a tool certificate
+
 There are three pieces of information required to generate a tool certificate:
- 1. A certificate signing request (CSR) from the tool developer or admin
- 2. A unique id for use in the tool's URN
-  * This is generally something like ''tool''-''instance'' and must follow the [rules for tool URNs](http://groups.geni.net/geni/wiki/GAPI_AM_API_DRAFT/Adopted#ToolCertificates)
- 3. An email address for the developer or admin of this tool instance
-  * Often a mailing list, but may be an individual developer
+ 
+1. A certificate signing request (CSR) from the tool developer or admin
+2. A unique id for use in the tool's URN
+   * This is generally something like ''tool''-''instance'' and must follow the [rules for tool URNs](http://groups.geni.net/geni/wiki/GAPI_AM_API_DRAFT/Adopted#ToolCertificates)
+3. An email address for the developer or admin of this tool instance
+   * Often a mailing list, but may be an individual developer
 
 Tool certificates are signed by the member authority (MA) because they are actors in GENI and thus similar to members. The logic goes that generally speaking, certificates signed by an MA are used to secure communications with GENI services while certificates signed by a slice authority (SA) are for passive objects in GENI (projects, slices). In the future we may want to introduce a new "tool authority" but for now the MA will suffice.
 
 ## Signing the tool CSR
+
 * Use `geni-sign-tool-csr` to sign tool CSRs and thus generate tool certificates.
 * Run the command via user `www-data` because the CA directory where certificates are stored is owned by `www-data`
   * N.B. Take care that `www-data` may not have permission to write the certificate to your directory. It is advisable to write the certificate to `/tmp`. If `geni-sign-tool-csr` cannot write to the requested file it will write it to stdout so that it is not lost. If for some reason it does get lost you can find it manually in `/usr/share/geni-ch/CA/newcerts` where all generated certificates are stored.
@@ -45,7 +49,9 @@ x= datetime.datetime(2014, 9, 4)
 ```
 
 ## Preserving the Subject
+
 _N.B. This is an advanced use case and atypical._
+
 In rare circumstances we want to preserve the Subject present in the certificate signing request. This is not the default behavior of the `geni-sign-tool-csr` script, but available as a command line option. The default behavior is to ignore the Subject in the CSR and generate our own using UUID and email address.
 
 If the CSR contains a subject that should be present in the resulting certificate, use the `--use-csr-subject` to carry it forward from the CSR to the certificate.
