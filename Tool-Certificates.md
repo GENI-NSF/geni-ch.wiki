@@ -1,8 +1,38 @@
+# GENI Tool Certificates
+
+GENI tools must communicate with GENI services (member authorities, slice authorities, aggregate managers, etc.) via SSL with a client-side certificate. Tools that run on the experimenter's computer can use the experimenter's certificate and private key for these communications because they are under the control of the experimenter. Tools that run on remote servers ("hosted tools"), like web-based tools or long-running services, should use their own certificate and private key for secure communications. When hosted tools want to invoke GENI services on behalf of experimenters they should use a "speaks-for" credential provided to them by the experimenter.
+
 # Requesting a tool certificate
 
-When a tool developer wants a certificate for their tool, point them at http://groups.geni.net/geni/wiki/GENIDeveloper/ToolCertificates for the procedure for submitting a request.
+Requesting a GENI tool certificate is easy. A GENI tool developer creates a certificate signing request (CSR) and associated private key. The CSR is sent to a GENI Clearinghouse for signing and a tool certificate is returned. This certificate contains the public key that matches the private key generated (or used) when the CSR was created.
+
+1. Choose a unique name for your tool and tool instance for the tool URN. The general form is ''tool''-''instance''. For example, `portal-gpo` for the GENI Portal running at the GPO, or `genidesktop-uky` for the GENI Desktop running at the University of Kentucky.
+1. Choose an email address for administrators of your tool. This will probably be an email list but could be the email address of an individual.
+1. Create a certificate signing request
+   1. If you want to generate a new private key (preferred):
+
+      ```shell
+      openssl req -batch -new -newkey rsa:2048 -keyout PRIVATE_KEY_FILE -out CSR_FILE
+      ```
+
+   1. If you have a private key already:
+
+      ```shell
+      openssl req -batch -new -key PRIVATE_KEY_FILE -out CSR_FILE
+      ```
+
+1. [Create a ticket](https://github.com/GENI-NSF/geni-ch/issues/new) requesting a tool certificate
+   1. Edit the summary to say something like "Sign CSR for YOUR_TOOL at YOUR_INSTANCE"
+   1. Include the unique name (tool and instance) in the description
+   1. Include the administrator email address in the description
+   1. Attach the CSR to the ticket
+1. We'll create a new certificate from the attached CSR and attach the resulting certificate to the ticket. You can then download the certificate and use it with the private key used when you created the CSR.
+
+-----
 
 # Creating a tool certificate
+
+_This section is for GENI operators._
 
 There are three pieces of information required to generate a tool certificate:
  
