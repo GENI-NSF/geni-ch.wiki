@@ -39,8 +39,7 @@ The command above will only create self-signed certificates. To renew the servic
 
 This block used to highlight the service information in red boxes. That isn't happening below. Look for the HTML "span" tags to see where those are.
 
-```
-#!html
+```html
 <pre style="background: #f7f7f7; border: 1px solid #d7d7d7; margin: 1em 1.75em; padding: .25em;">
 Certificate:
     Data:
