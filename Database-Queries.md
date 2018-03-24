@@ -528,3 +528,18 @@ Projects with no active slices showing most recent activity in the log table, ol
 ```sql
 select distinct p.project_name, m.value as lead_email, max(l.event_time) as last_used from pa_project p, ma_member_attribute m, logging_entry l, logging_entry_attribute l2 where p.project_id = l2.attribute_value::uuid and p.lead_id = m.member_id and m.name = 'email_address' and l2.attribute_name = 'PROJECT' and l.id = l2.event_id and p.expired = 'f' and p.project_id not in (select project_id from sa_slice where expired = 'f') group by p.project_name, m.value order by max(l.event_time) asc;
 ```
+
+
+# Email domains of active users
+
+```sql
+select substring(value from '@(.*)$'), count(*)
+  from ma_member_attribute
+  where name = 'email_address' and
+        member_id not in (select member_id
+                            from ma_member_attribute
+                            where name = 'member_enabled' and
+                                  value = 'n')
+  group by substring(value from '@(.*)$')
+  order by count(*) desc;
+```
