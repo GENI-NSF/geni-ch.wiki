@@ -148,11 +148,13 @@ SERVICE_CERT="/tmp/sa-cert.pem"
  After the service certificates have been generated, copy the portal and km service certs to the Portal server
  
  __On CH Host__:
+
 cp /usr/share/geni-ch/portal/portal-*.pem /tmp
 cp /usr/share/geni-ch/km/km-*.pem /tmp
 scp /tmp/portal-*.pem /tmp/km-*.pem $PORTAL_HOST:/tmp
 
 __On Portal Host__:
+
 sudo cp /tmp/portal-*.pem /usr/share/geni-ch/portal
 sudo cp /tmp/km-*.pem /usr/share/geni-ch/km
 
