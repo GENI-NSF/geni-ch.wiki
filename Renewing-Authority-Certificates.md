@@ -161,6 +161,10 @@ sudo cp /tmp/portal-*.pem /usr/share/geni-ch/portal
 sudo cp /tmp/km-*.pem /usr/share/geni-ch/km
 ```
 -----
+# Update GENI Wiki with the new certs 
+-----
+# Coordinating with other parties in GENI to update the Root CA Cert in their cert bundles  
+-----
 
 # Musings
 To verify the MA certificate, we do the following:
