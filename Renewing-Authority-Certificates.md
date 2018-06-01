@@ -161,7 +161,10 @@ sudo cp /tmp/portal-*.pem /usr/share/geni-ch/portal
 sudo cp /tmp/km-*.pem /usr/share/geni-ch/km
 ```
 -----
-# Update GENI Wiki with the new certs 
+# Update GENI Wiki with the new certs
+ The wiki page http://groups.geni.net/geni/wiki/GeniTrustAnchors has to be updated. The sections that need to be updated to reflect the change are
+1. The table row called __GENI clearinghouse__
+1. The attachment called geni_cert_bundle.tar.gz . This is a trust bundle that contains the certs from the GENI CA and  GENI MA, Utah SA and Utah CH. All that needs to be done here is to update the GENI CA and MA pem files. Then re-create the bundle and upload it.  
 -----
 # Coordinating with other parties in GENI to update the Root CA Cert in their cert bundles  
 -----
