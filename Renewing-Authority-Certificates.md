@@ -164,9 +164,20 @@ sudo cp /tmp/km-*.pem /usr/share/geni-ch/km
 # Update GENI Wiki with the new certs
  The wiki page http://groups.geni.net/geni/wiki/GeniTrustAnchors has to be updated. The sections that need to be updated to reflect the change are
 1. The table row called __GENI clearinghouse__
-1. The attachment called geni_cert_bundle.tar.gz . This is a trust bundle that contains the certs from the GENI CA and  GENI MA, Utah SA and Utah CH. All that needs to be done here is to update the GENI CA and MA pem files. Then re-create the bundle and upload it.  
+1. The attachment called geni-cert-bundle.tar.gz . This is a trust bundle that contains the certs from the GENI CA and  GENI MA, Utah SA and Utah CH. All that needs to be done here is to update the GENI CA and MA pem files. Then re-create the bundle and upload it.  
 -----
-# Coordinating with other parties in GENI to update the Root CA Cert in their cert bundles  
+# Coordinating with other parties in GENI to update the Root CA Cert in their cert bundles
+Updating the certificates at the Clearing House and the Portal is not the only thing. The backbone of the GENI - the CA / MA certificates is what is used by all GENI Entities/Aggregates/Tools for its Authz/Auth . The below listed parties have to be contacted to get the GENI CA cert updated on their end.
+1. Instageni Team at Utah : Just provide them with the GENI CA cert. Once they update the bundle on their end, the cronjob on the racks should update the bundle nightly.
+1. Exogeni Team at Renci : They require both the CA and MA cert
+1. Test SCS at Maryland : They require both the CA and MA cert
+1. Production SCS : They require both the CA and MA cert
+1. AL2S Aggregate Manager : They require both the CA and MA cert . They use the geni-cert-bundle from the wiki page mentioned above, but during our 2018 cert update process, the folks there were not successful when using an updated bundle. The fallback was to just update the two files in the directory that contained all the certs.
+1. Monitoring Checkstore server: They require the CA cert file .
+1. GeniDesktop Tool: New tool cert had to be issued . Have to request for a CSR from them . Follow the doc to issue a new tool cert.
+1. GeniMon Tool: New tool cert had to be issued . Have to request for a CSR from them . Follow the doc to issue a new tool cert.
+1. Monitoring Checkstore Tool: New tool cert had to be issued . Have to request for a CSR from them . Follow the doc to issue a new tool cert.
+
 -----
 
 # Musings
@@ -188,4 +199,6 @@ _If_ we need to renew the panther certificates, we need to:
   * Users who have downloaded their outside certificates will automatically get a new one when they download
     * Note: we probably want the new certificate available some weeks before the old one expires
     * Note also: we probably should notify the user (via email (?) and the portal) that a new certificate is available for download
+  * Slice certificates also have to renewed. Currently there is a bug in the source code. Issue #605
+  * We (Hussam Nasir) has some script to do some of these, but cannot be published. Please contact him at nasir@netlab.uky.edu for these. 
 -----
