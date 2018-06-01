@@ -144,6 +144,17 @@ SERVICE_CERT="/tmp/sa-cert.pem"
     ```
     mv $SERVICE_CERT /usr/share/geni-ch/sa/sa-cert.pem
     ```
+## Copy km and portal certs from CH machine to the portal machine
+ After the service certificates have been generated, copy the portal and km service certs to the Portal server
+ 
+# On CH Host:
+cp /usr/share/geni-ch/portal/portal-*.pem /tmp
+cp /usr/share/geni-ch/km/km-*.pem /tmp
+scp /tmp/portal-*.pem /tmp/km-*.pem $PORTAL_HOST:/tmp
+
+# On Portal Host:
+sudo cp /tmp/portal-*.pem /usr/share/geni-ch/portal
+sudo cp /tmp/km-*.pem /usr/share/geni-ch/km
 
 -----
 
@@ -166,3 +177,4 @@ _If_ we need to renew the panther certificates, we need to:
   * Users who have downloaded their outside certificates will automatically get a new one when they download
     * Note: we probably want the new certificate available some weeks before the old one expires
     * Note also: we probably should notify the user (via email (?) and the portal) that a new certificate is available for download
+-----
