@@ -161,10 +161,10 @@ sudo cp /tmp/portal-*.pem /usr/share/geni-ch/portal
 sudo cp /tmp/km-*.pem /usr/share/geni-ch/km
 ```
 -----
-# Update cert bundle on CH at /etc/geni-chapi/http-bundle.pem 
+## Update cert bundle on CH at /etc/geni-chapi/http-bundle.pem 
  - Replace the CA and MA certificates in this bundle
 -----
-# Restart Apache on portal and CH
+## Restart Apache on portal and CH
 -----
 # Update GENI Wiki with the new certs
  The wiki page http://groups.geni.net/geni/wiki/GeniTrustAnchors has to be updated. The sections that need to be updated to reflect the change are
