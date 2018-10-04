@@ -173,15 +173,15 @@ sudo cp /tmp/km-*.pem /usr/share/geni-ch/km
 -----
 # Coordinating with other parties in GENI to update the Root CA Cert in their cert bundles
 Updating the certificates at the Clearing House and the Portal is not the only thing. The backbone of the GENI - the CA / MA certificates is what is used by all GENI Entities/Aggregates/Tools for its Authz/Auth . The below listed parties have to be contacted to get the GENI CA cert updated on their end.
-1. Instageni Team at Utah : Just provide them with the GENI CA cert. Once they update the bundle on their end, the cronjob on the racks should update the bundle nightly.
-1. Exogeni Team at Renci : They require both the CA and MA cert
-1. Test SCS at Maryland : They require both the CA and MA cert
-1. Production SCS : They require both the CA and MA cert
-1. AL2S Aggregate Manager : They require both the CA and MA cert . They use the geni-cert-bundle from the wiki page mentioned above, but during our 2018 cert update process, the folks there were not successful when using an updated bundle. The fallback was to just update the two files in the directory that contained all the certs.
-1. Monitoring Checkstore server: They require the CA cert file .
-1. GeniDesktop Tool: New tool cert had to be issued . Have to request for a CSR from them . Follow the doc to issue a new tool cert.
-1. GeniMon Tool: New tool cert had to be issued . Have to request for a CSR from them . Follow the doc to issue a new tool cert.
-1. Monitoring Checkstore Tool: New tool cert had to be issued . Have to request for a CSR from them . Follow the doc to issue a new tool cert.
+1. Instageni Racks and Utah Stitch aggregate (Instageni Team at Utah) : Just provide them with the GENI CA cert. Once they update the bundle on their end, the cronjob on the racks should update the bundle nightly.
+1. Exogeni Racks(Exogeni Team at Renci) : They require both the CA and MA cert
+1. Test SCS (Xi at Maryland) : They require both the CA and MA cert
+1. Production SCS (AJ at Internet2) : They require both the CA and MA cert
+1. AL2S Aggregate Manager (AJ at Internet2) : They require both the CA and MA cert . They use the geni-cert-bundle from the wiki page mentioned.
+1. Monitoring Checkstore server (Kentucky Team): They require the CA cert file .
+1. GeniDesktop Tool (Kentucky Team): New tool cert had to be issued . Have to request for a CSR from them . Follow the doc to issue a new tool cert.
+1. GeniMon Tool (Kentucky Team): New tool cert had to be issued . Have to request for a CSR from them . Follow the doc to issue a new tool cert.
+1. Monitoring Checkstore Tool (Kentucky Team): New tool cert had to be issued . Have to request for a CSR from them . Follow the doc to issue a new tool cert.
 
 -----
 
